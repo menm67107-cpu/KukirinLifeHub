@@ -1,7 +1,8 @@
 
 
 
--- KUKIRIN LIFE HUB v0.2
+
+-- KUKIRIN LIFE HUB v0.3
 -- Experimental local prototype
 
 local Players = game:GetService("Players")
@@ -43,10 +44,10 @@ local title = Instance.new("TextLabel")
 title.Size = UDim2.new(1, -40, 0, 38)
 title.Position = UDim2.fromOffset(10, 0)
 title.BackgroundTransparency = 1
-title.Text = "KUKIRIN LIFE HUB v0.2"
+title.Text = "KUKIRIN LIFE HUB v0.3"
 title.TextColor3 = Color3.fromRGB(255, 75, 165)
 title.Font = Enum.Font.GothamBold
-title.TextSize = 13
+title.TextSize = 12
 title.Parent = frame
 
 local close = Instance.new("TextButton")
@@ -117,31 +118,25 @@ RunService.Heartbeat:Connect(function()
         humanoid.WalkSpeed = 32
     end
 
-    if enabled["Air Boost"] and
-       UIS:IsKeyDown(Enum.KeyCode.Space) then
+    if enabled["Air Boost"] and UIS:IsKeyDown(Enum.KeyCode.Space) then
         root.AssemblyLinearVelocity =
             root.AssemblyLinearVelocity + Vector3.new(0, 1.5, 0)
     end
 
     if enabled["Auto Spin"] then
-        root.AssemblyAngularVelocity =
-            Vector3.new(0, 18.85, 0)
+        root.AssemblyAngularVelocity = Vector3.new(0, 31.4, 0)
     end
 
     if enabled["Anti-Fall"] and root.Position.Y < 5 then
-        root.AssemblyLinearVelocity =
-            Vector3.new(0, 0, 0)
+        root.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
     end
 
     if enabled["Auto Farm"] and tick() - lastFarm > 2 then
         lastFarm = tick()
 
-        root.AssemblyLinearVelocity =
-            Vector3.new(0, 65, 0)
-
-        root.AssemblyAngularVelocity =
-            Vector3.new(0, 18.85, 0)
+        root.AssemblyLinearVelocity = Vector3.new(0, 85, 0)
+        root.AssemblyAngularVelocity = Vector3.new(0, 31.4, 0)
     end
 end)
 
-print("KUKIRIN LIFE HUB v0.2 loaded")
+print("KUKIRIN LIFE HUB v0.3 loaded")
