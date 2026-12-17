@@ -1,5 +1,7 @@
 
--- KUKIRIN LIFE HUB v0.1
+
+
+-- KUKIRIN LIFE HUB v0.2
 -- Experimental local prototype
 
 local Players = game:GetService("Players")
@@ -7,6 +9,7 @@ local UIS = game:GetService("UserInputService")
 local RunService = game:GetService("RunService")
 
 local player = Players.LocalPlayer
+
 local enabled = {
     ["Auto Farm"] = false,
     ["Speed Hack"] = false,
@@ -40,10 +43,10 @@ local title = Instance.new("TextLabel")
 title.Size = UDim2.new(1, -40, 0, 38)
 title.Position = UDim2.fromOffset(10, 0)
 title.BackgroundTransparency = 1
-title.Text = "KUKIRIN LIFE HUB"
+title.Text = "KUKIRIN LIFE HUB v0.2"
 title.TextColor3 = Color3.fromRGB(255, 75, 165)
 title.Font = Enum.Font.GothamBold
-title.TextSize = 15
+title.TextSize = 13
 title.Parent = frame
 
 local close = Instance.new("TextButton")
@@ -51,15 +54,13 @@ close.Size = UDim2.fromOffset(30, 30)
 close.Position = UDim2.new(1, -34, 0, 4)
 close.BackgroundTransparency = 1
 close.Text = "X"
-close.TextColor3 = Color3.fromRGB(255, 255, 255)
+close.TextColor3 = Color3.new(1, 1, 1)
 close.TextSize = 18
 close.Parent = frame
 
 close.MouseButton1Click:Connect(function()
     gui:Destroy()
 end)
-
-local buttons = {}
 
 local function getRoot()
     local char = player.Character
@@ -95,7 +96,6 @@ local function makeButton(name, y)
     end)
 
     refresh()
-    buttons[name] = button
 end
 
 makeButton("Auto Farm", 45)
@@ -104,18 +104,17 @@ makeButton("Anti-Fall", 125)
 makeButton("Auto Spin", 165)
 makeButton("Air Boost", 205)
 
--- Experimental local movement controls
 local lastFarm = 0
 
 RunService.Heartbeat:Connect(function()
     local root = getRoot()
     if not root then return end
 
-    if enabled["Speed Hack"] then
-        local humanoid = player.Character:FindFirstChildOfClass("Humanoid")
-        if humanoid then
-            humanoid.WalkSpeed = 32
-        end
+    local char = player.Character
+    local humanoid = char and char:FindFirstChildOfClass("Humanoid")
+
+    if enabled["Speed Hack"] and humanoid then
+        humanoid.WalkSpeed = 32
     end
 
     if enabled["Air Boost"] and
@@ -125,22 +124,24 @@ RunService.Heartbeat:Connect(function()
     end
 
     if enabled["Auto Spin"] then
-        root.AssemblyAngularVelocity = Vector3.new(0, 18.85, 0)
+        root.AssemblyAngularVelocity =
+            Vector3.new(0, 18.85, 0)
     end
 
     if enabled["Anti-Fall"] and root.Position.Y < 5 then
         root.AssemblyLinearVelocity =
-            Vector3.new(root.AssemblyLinearVelocity.X, 0,
-            root.AssemblyLinearVelocity.Z)
+            Vector3.new(0, 0, 0)
     end
 
     if enabled["Auto Farm"] and tick() - lastFarm > 2 then
         lastFarm = tick()
+
         root.AssemblyLinearVelocity =
-            Vector3.new(0, 30, 0)
+            Vector3.new(0, 65, 0)
+
         root.AssemblyAngularVelocity =
             Vector3.new(0, 18.85, 0)
     end
 end)
 
-print("KUKIRIN LIFE HUB loaded")
+print("KUKIRIN LIFE HUB v0.2 loaded")
